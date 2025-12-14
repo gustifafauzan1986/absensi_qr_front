@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* --- Custom Utilities --- */
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* --- Animations --- */
+
+/* Scanner Line Animation (Untuk Kiosk Mode) */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Ping Animation Correction (Optional fine-tuning) */
+@keyframes ping-slow {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Fade In Up Animation (Untuk elemen masuk) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Polyfill untuk class 'animate-in' jika plugin tailwindcss-animate belum ada */
+.animate-in {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* --- Global Styles --- */
+
+body {
+  @apply bg-slate-50 text-slate-800;
+  font-feature-settings: "cv11", "ss01"; /* Font features for cleaner text */
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full border-2 border-slate-50;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Glassmorphism Utilities helpers */
+.glass {
+  @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+}
+
+.glass-dark {
+  @apply bg-slate-900/70 backdrop-blur-lg border border-slate-700/50 shadow-xl;
+}
